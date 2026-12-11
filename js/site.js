@@ -93,7 +93,7 @@
   var DEFS =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
     '<linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E4A0"/><stop offset=".45" stop-color="#D4AF37"/><stop offset="1" stop-color="#9E7432"/></linearGradient>' +
-    '<linearGradient id="icGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAEBB5"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B88A44"/></linearGradient>' +
+    '<linearGradient id="icGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop offset="0" stop-color="#FAEBB5"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B88A44"/></linearGradient>' +
     '<linearGradient id="lgGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E8A6A" stop-opacity=".9"/><stop offset=".55" stop-color="#0B3D2E" stop-opacity=".94"/><stop offset="1" stop-color="#041C16"/></linearGradient>' +
     '<linearGradient id="lgPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2AA07E" stop-opacity=".55"/><stop offset="1" stop-color="#0B3D2E" stop-opacity=".75"/></linearGradient>' +
     '<linearGradient id="lgParch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E6C4"/><stop offset="1" stop-color="#C9A86E"/></linearGradient>' +
