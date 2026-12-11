@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محرر الإعدادات المحلي | الأرشيف العثماني التركي</title>
+<meta name="claude:search" content="محرر إعدادات محلي بواجهة عربية زمردية وذهبية لتعديل بيانات موقع الأرشيف العثماني التركي: أرقام التواصل وتيليغرام والأسعار والإحصائيات والمكاتب والحركة والألوان، مع معاينة مباشرة وتصدير ملف JSON.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+body { padding-bottom: 40px; }
+.ed-top { padding: 28px 0 10px; }
+.ed-top h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0; }
+.ed-banner { padding: 16px 20px; margin: 16px 0 24px; border-radius: 18px; border: 1px solid rgba(212, 175, 55, .45); background: rgba(212, 175, 55, .08); font-size: .95rem; line-height: 1.9; }
+.ed-banner strong { color: var(--accent-text); }
+.ed-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .ed-layout { grid-template-columns: 1fr; } }
+.ed-group { padding: 22px; margin-bottom: 18px; }
+.ed-group h2 { font-size: 1.15rem; color: var(--accent-text); margin-bottom: 14px; }
+.ed-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.ed-grid .wide { grid-column: 1 / -1; }
+@media (max-width: 620px) { .ed-grid { grid-template-columns: 1fr; } }
+.ed-office { border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.ed-office h3 { font-size: 1rem; margin-bottom: 8px; }
+.toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.toggles .check { min-height: 44px; align-items: center; }
+.ed-side { position: sticky; top: 16px; display: grid; gap: 16px; }
+.ed-side .glass { padding: 20px; }
+.pv-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.pv-prices div { padding: 12px; border-radius: 14px; background: var(--field); border: 1px solid var(--glass-border); text-align: center; }
+.pv-prices b { display: block; font-family: var(--font-head); font-size: 1.5rem; color: var(--accent-text); }
+.pv-off { opacity: .45; }
+input[type="color"] { padding: 4px; height: 48px; cursor: pointer; }
+.msg { font-size: .9rem; min-height: 1.6em; color: var(--success); }
+.msg.bad { color: var(--error); }
+textarea.json { font-family: ui-monospace, monospace; font-size: 13px; direction: ltr; text-align: left; min-height: 220px; }
+.warn { color: var(--error); font-size: .82rem; }
+</style>
+</head>
+<body>
+<main class="container" id="main">
+  <header class="ed-top">
+    <span class="eyebrow">✦ أداة محلية لصاحب الموقع</span>
+    <h1>محرر إعدادات الموقع</h1>
+  </header>
+  <div class="ed-banner">
+    <strong>تنبيه مهم:</strong> هذا محرر محلي للمساعدة في تعديل ملف <span class="ltr">site.config.json</span> فقط، وليس لوحة إدارة محمية ولا نظام حفظ مركزي.
+    لا يحفظ أي شيء على الموقع مباشرة. بعد التعديل: اضغط «تنزيل الملف»، ثم ارفع الملف الجديد إلى مستودع GitHub مكان الملف القديم، وسيعيد Netlify نشر الموقع تلقائياً خلال دقيقة تقريباً.
+  </div>
+
+  <div class="pv-row" style="margin-bottom:20px">
+    <label class="btn btn-glass btn-sm" style="cursor:pointer">فتح ملف إعدادات<input type="file" id="file" accept=".json,application/json" hidden></label>
+    <button class="btn btn-glass btn-sm" type="button" id="reload">إعادة تحميل الإعدادات الحالية</button>
+    <span class="msg" id="loadmsg" role="status"></span>
+  </div>
+
+  <div class="ed-layout">
+    <form id="ed" autocomplete="off" onsubmit="return false"></form>
+    <aside class="ed-side">
+      <div class="glass">
+        <h2 style="font-size:1.1rem">معاينة مباشرة</h2>
+        <p style="margin:0 0 6px" id="pv-name"></p>
+        <p style="margin:0 0 12px;color:var(--text-3);font-size:.9rem" id="pv-founder"></p>
+        <div class="pv-row">
+          <a class="btn btn-wa btn-sm" id="pv-wa" target="_blank" rel="noopener">اختبار رابط واتساب</a>
+          <a class="btn btn-glass btn-sm" id="pv-tg" target="_blank" rel="noopener">اختبار رابط تيليغرام</a>
+          <a class="btn btn-glass btn-sm" id="pv-tel">اختبار الاتصال</a>
+        </div>
+        <p class="warn" id="pv-warn"></p>
+        <div class="pv-prices" id="pv-prices"></div>
+        <div class="pv-prices" id="pv-stats" style="grid-template-columns:repeat(3,1fr)"></div>
+      </div>
+      <div class="glass">
+        <h2 style="font-size:1.1rem">تصدير الملف</h2>
+        <div class="pv-row">
+          <button class="btn btn-gold btn-sm" type="button" id="dl">تنزيل site.config.json</button>
+          <button class="btn btn-glass btn-sm" type="button" id="copy">نسخ المحتوى</button>
+        </div>
+        <span class="msg" id="exmsg" role="status"></span>
+        <label for="json" style="display:block;margin:10px 0 6px;font-size:.9rem">محتوى الملف (يمكن تعديل معرض الوثائق من هنا مباشرة):</label>
+        <textarea class="json" id="json" spellcheck="false"></textarea>
+        <button class="btn btn-glass btn-sm" type="button" id="applyjson" style="margin-top:8px">تطبيق التعديلات المكتوبة يدوياً</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+{
+  const SCHEMA = [
+    ['المشروع', [
+      ['project.name', 'اسم المشروع'], ['project.taglineShort', 'العبارة المختصرة'], ['project.tagline', 'العبارة التوضيحية', 'wide'],
+      ['project.founder', 'اسم مقدم الخدمات'], ['project.founderEn', 'الاسم بالإنجليزية'], ['project.founderTitle', 'الصفة المهنية', 'wide'],
+      ['project.slogan', 'الشعار التسويقي'], ['project.sloganSecondary', 'الشعار الثانوي']]],
+    ['بيانات التواصل', [
+      ['contact.whatsapp', 'رقم واتساب', 'tel'], ['contact.phone', 'رقم الاتصال', 'tel'], ['contact.whatsappMessage', 'رسالة واتساب الجاهزة', 'wide area'],
+      ['contact.telegramUsername', 'اسم مستخدم تيليغرام (بدون @)', 'ltr'], ['contact.telegramPhone', 'رقم تيليغرام', 'tel'],
+      ['contact.telegramBusinessLink', 'رابط Telegram Business (يبدأ بـ https://t.me/)', 'wide ltr'],
+      ['contact.email', 'البريد الإلكتروني', 'ltr'], ['contact.workingHours', 'أوقات العمل'],
+      ['contact.whatsappEnabled', 'إظهار واتساب', 'bool'], ['contact.telegramEnabled', 'إظهار تيليغرام', 'bool'], ['contact.phoneEnabled', 'إظهار الاتصال الهاتفي', 'bool']]],
+    ['الأسعار (بالدولار)', [
+      ['prices.search', 'رسوم البحث', 'num'], ['prices.translation', 'الترجمة والتصديق والشحن', 'num'],
+      ['prices.published', 'نشر الأسعار على الموقع (بعد اعتمادها)', 'bool']]],
+    ['الإحصائيات', [
+      ['stats.years', 'سنوات الخبرة', 'num'], ['stats.research', 'عدد البحوث', 'num'], ['stats.documents', 'عدد الوثائق', 'num'],
+      ['stats.published', 'نشر الإحصائيات على الموقع (بعد اعتمادها)', 'bool']]],
+    ['المكاتب والوكلاء', 'offices'],
+    ['إعدادات الحركة', [
+      ['motion.intro', 'الحركة الافتتاحية للشعار', 'bool'], ['motion.parallax', 'العمق والحركة مع المؤشر', 'bool'],
+      ['motion.dust', 'ذرات الغبار الذهبية', 'bool'], ['motion.tilt', 'ميلان البطاقات', 'bool'], ['motion.cursorLight', 'إضاءة الزجاج مع المؤشر', 'bool']]],
+    ['إظهار وإخفاء الأقسام', [
+      ['sections.trust', 'شريط الالتزامات', 'bool'], ['sections.services', 'الخدمات', 'bool'], ['sections.about', 'نبذة الدكتور', 'bool'],
+      ['sections.stats', 'الإحصائيات', 'bool'], ['sections.tree', 'شجرة الأنساب', 'bool'], ['sections.workflow', 'آلية العمل', 'bool'],
+      ['sections.pricing', 'الرسوم', 'bool'], ['sections.gallery', 'معرض الوثائق', 'bool'], ['sections.offices', 'المكاتب', 'bool'],
+      ['sections.faq', 'الأسئلة الشائعة', 'bool'], ['sections.cta', 'دعوة البدء', 'bool']]],
+    ['الألوان والمظهر', [
+      ['theme.default', 'الوضع الافتراضي', 'theme'],
+      ['theme.colors.emerald', 'الزمردي الأساسي', 'color'], ['theme.colors.emeraldDeep', 'الزمردي الداكن', 'color'],
+      ['theme.colors.emeraldLuminous', 'الزمردي المضيء', 'color'], ['theme.colors.gold', 'الذهبي الملكي', 'color'],
+      ['theme.colors.bronze', 'البرونزي العتيق', 'color'], ['theme.colors.ivory', 'العاجي', 'color'], ['theme.colors.midnight', 'الأسود الليلي', 'color']]]
+  ];
+  const OFFICE_FIELDS = [['label', 'الصفة (مكتب / وكيل)'], ['city', 'المدينة'], ['country', 'الدولة'], ['manager', 'اسم المسؤول'],
+    ['phone', 'رقم الهاتف', 'tel'], ['whatsapp', 'رقم واتساب', 'tel'], ['telegram', 'تيليغرام', 'ltr'], ['hours', 'أوقات العمل'],
+    ['mapUrl', 'رابط الخريطة (https)', 'wide ltr'], ['visible', 'إظهار على الموقع', 'bool']];
+
+  let cfg = {};
+  const form = document.getElementById('ed');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
+  const setP = (o, p, v) => { const ks = p.split('.'); let a = o; ks.slice(0, -1).forEach(k => { if (a[k] == null || typeof a[k] !== 'object') a[k] = {}; a = a[k]; }); a[ks.at(-1)] = v; };
+  const digits = s => String(s || '').replace(/[^\d]/g, '');
+
+  function field(path, label, kind = '') {
+    const id = 'f_' + path.replace(/[.\[\]]/g, '_');
+    const v = getP(cfg, path);
+    const wide = kind.includes('wide') ? ' wide' : '';
+    if (kind.includes('bool')) return `<label class="check"><input type="checkbox" id="${id}" data-path="${path}" data-kind="bool" ${v !== false ? 'checked' : ''}> <span>${label}</span></label>`;
+    if (kind.includes('area')) return `<div class="field${wide}"><label for="${id}">${label}</label><textarea id="${id}" data-path="${path}">${esc(v)}</textarea></div>`;
+    if (kind.includes('theme')) return `<div class="field${wide}"><label for="${id}">${label}</label><select id="${id}" data-path="${path}"><option value="dark" ${v !== 'light' ? 'selected' : ''}>الليلي الزمردي</option><option value="light" ${v === 'light' ? 'selected' : ''}>النهاري العاجي</option></select></div>`;
+    const type = kind.includes('num') ? 'number' : kind.includes('color') ? 'color' : kind.includes('tel') ? 'tel' : 'text';
+    const dir = /tel|ltr|num/.test(kind) ? ' dir="ltr"' : '';
+    return `<div class="field${wide}"><label for="${id}">${label}</label><input id="${id}" type="${type}"${dir} data-path="${path}" data-kind="${type}" value="${esc(v)}"${type === 'number' ? ' min="0" step="1"' : ''}></div>`;
+  }
+
+  function render() {
+    form.innerHTML = SCHEMA.map(([title, fields]) => {
+      if (fields === 'offices') {
+        return `<section class="ed-group glass"><h2>${title}</h2>` + (cfg.offices || []).map((o, i) =>
+          `<div class="ed-office"><h3>${esc(o.label)} — ${esc(o.city)}</h3><div class="ed-grid">${OFFICE_FIELDS.map(([k, l, kind = '']) => field(`offices.${i}.${k}`, l, kind)).join('')}</div></div>`).join('') +
+          `<p class="warn" style="color:var(--text-3)">اترك الحقول فارغة إذا لم تتوفر البيانات الحقيقية. لا تُكتب أرقام أو عناوين غير مؤكدة.</p></section>`;
+      }
+      const bools = fields.filter(f => (f[2] || '').includes('bool'));
+      const rest = fields.filter(f => !(f[2] || '').includes('bool'));
+      return `<section class="ed-group glass"><h2>${title}</h2>` +
+        (rest.length ? `<div class="ed-grid">${rest.map(f => field(...f)).join('')}</div>` : '') +
+        (bools.length ? `<div class="toggles">${bools.map(f => field(...f)).join('')}</div>` : '') + '</section>';
+    }).join('');
+    update();
+  }
+
+  function readInput(el) {
+    const p = el.dataset.path, k = el.dataset.kind;
+    let v = k === 'bool' ? el.checked : el.value;
+    if (k === 'number') v = el.value === '' ? 0 : Math.max(0, Math.round(Number(el.value)));
+    if (p.startsWith('contact.telegramUsername')) v = String(v).replace(/^@/, '').trim();
+    setP(cfg, p, v);
+  }
+
+  function update() {
+    const P = cfg.project || {}, K = cfg.contact || {}, pr = cfg.prices || {}, st = cfg.stats || {};
+    document.getElementById('pv-name').textContent = P.name || '';
+    document.getElementById('pv-founder').textContent = [P.founder, P.founderEn].filter(Boolean).join(' · ');
+    const wa = document.getElementById('pv-wa'), tg = document.getElementById('pv-tg'), tel = document.getElementById('pv-tel');
+    wa.href = 'https://wa.me/' + digits(K.whatsapp) + '?text=' + encodeURIComponent(K.whatsappMessage || '');
+    wa.classList.toggle('pv-off', K.whatsappEnabled === false);
+    const u = String(K.telegramUsername || '');
+    const biz = /^https:\/\/t\.me\/[\w+\/-]+$/.test(K.telegramBusinessLink || '') ? K.telegramBusinessLink : '';
+    tg.href = biz || ('https://t.me/' + u);
+    tg.classList.toggle('pv-off', K.telegramEnabled === false || (!biz && !/^[A-Za-z0-9_]{5,32}$/.test(u)));
+    tel.href = 'tel:+' + digits(K.phone);
+    const warns = [];
+    if (digits(K.whatsapp).length < 8) warns.push('رقم واتساب غير مكتمل.');
+    if (u && !/^[A-Za-z0-9_]{5,32}$/.test(u)) warns.push('اسم مستخدم تيليغرام غير صالح؛ لن يظهر زر تيليغرام.');
+    if (K.telegramBusinessLink && !biz) warns.push('رابط Telegram Business يجب أن يبدأ بـ https://t.me/');
+    (cfg.offices || []).forEach(o => { if (o.mapUrl && !/^https:\/\//.test(o.mapUrl)) warns.push('رابط خريطة ' + o.city + ' يجب أن يبدأ بـ https://'); });
+    document.getElementById('pv-warn').textContent = warns.join(' ');
+    document.getElementById('pv-prices').innerHTML = `<div class="${pr.published === false ? 'pv-off' : ''}">رسوم البحث<b>${esc(pr.search)}$</b></div><div class="${pr.published === false ? 'pv-off' : ''}">الترجمة والتصديق والشحن<b>${esc(pr.translation)}$</b></div>`;
+    document.getElementById('pv-stats').innerHTML = [['years', 'سنوات'], ['research', 'بحث'], ['documents', 'وثيقة']].map(([k, l]) =>
+      `<div class="${st.published === false ? 'pv-off' : ''}">${l}<b>${Number(st[k] || 0).toLocaleString('en-US')}+</b></div>`).join('');
+    document.getElementById('json').value = JSON.stringify(cfg, null, 2);
+  }
+
+  form.addEventListener('input', e => { if (e.target.dataset.path) { readInput(e.target); update(); } });
+  form.addEventListener('change', e => { if (e.target.dataset.path) { readInput(e.target); update(); } });
+
+  const loadmsg = document.getElementById('loadmsg');
+  function loadDefault() {
+    fetch('site.config.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { cfg = j; render(); loadmsg.textContent = 'تم تحميل الإعدادات الحالية.'; loadmsg.classList.remove('bad'); })
+      .catch(() => { loadmsg.textContent = 'تعذر تحميل الملف تلقائياً. افتحه يدوياً من زر «فتح ملف إعدادات».'; loadmsg.classList.add('bad'); });
+  }
+  document.getElementById('reload').addEventListener('click', loadDefault);
+  document.getElementById('file').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { cfg = JSON.parse(t); render(); loadmsg.textContent = 'تم فتح الملف: ' + f.name; loadmsg.classList.remove('bad'); })
+      .catch(() => { loadmsg.textContent = 'الملف غير صالح.'; loadmsg.classList.add('bad'); });
+  });
+  document.getElementById('applyjson').addEventListener('click', () => {
+    const m = document.getElementById('exmsg');
+    try { cfg = JSON.parse(document.getElementById('json').value); render(); m.textContent = 'تم تطبيق التعديلات.'; m.classList.remove('bad'); }
+    catch (er) { m.textContent = 'يوجد خطأ في صياغة JSON، لم يُطبق التعديل.'; m.classList.add('bad'); }
+  });
+  document.getElementById('dl').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(cfg, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site.config.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    document.getElementById('exmsg').textContent = 'إذا لم يبدأ التنزيل، استخدم زر «نسخ المحتوى» والصقه في الملف.';
+  });
+  document.getElementById('copy').addEventListener('click', () => {
+    const m = document.getElementById('exmsg');
+    navigator.clipboard.writeText(JSON.stringify(cfg, null, 2)).then(() => { m.textContent = 'تم النسخ.'; m.classList.remove('bad'); })
+      .catch(() => { document.getElementById('json').select(); m.textContent = 'حدد النص يدوياً وانسخه.'; });
+  });
+  loadDefault();
+}
+</script>
+</body>
+</html>

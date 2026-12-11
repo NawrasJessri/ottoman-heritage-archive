@@ -1,0 +1,194 @@
+{
+  "project": {
+    "name": "الأرشيف العثماني التركي",
+    "tagline": "خدمات بحثية مستقلة في الوثائق والسجلات التاريخية العثمانية",
+    "taglineShort": "خدمات بحثية مستقلة",
+    "founder": "الدكتور عصام الصديقي",
+    "founderEn": "Dr. Esam Al Siddiqi",
+    "founderTitle": "باحث متخصص في الأرشيف العثماني والوثائق التاريخية",
+    "slogan": "تاريخ أجدادكم إرث يستحق التوثيق",
+    "sloganSecondary": "نربط حاضر الأجيال بجذور الماضي"
+  },
+  "contact": {
+    "whatsapp": "+964 774 481 8777",
+    "whatsappMessage": "مرحباً دكتور عصام، أرغب في الاستفسار عن خدمات البحث في الأرشيف العثماني.",
+    "whatsappEnabled": true,
+    "phone": "+964 774 481 8777",
+    "phoneEnabled": false,
+    "telegramUsername": "D_ISAM",
+    "telegramPhone": "+964 774 481 8777",
+    "telegramBusinessLink": "",
+    "telegramEnabled": true,
+    "email": "",
+    "workingHours": ""
+  },
+  "offices": [
+    {
+      "id": "istanbul",
+      "type": "office",
+      "label": "المكتب الخاص",
+      "city": "إسطنبول",
+      "country": "الجمهورية التركية",
+      "manager": "",
+      "phone": "",
+      "whatsapp": "",
+      "telegram": "",
+      "hours": "",
+      "mapUrl": "",
+      "visible": true
+    },
+    {
+      "id": "samsun",
+      "type": "office",
+      "label": "المكتب الخاص",
+      "city": "سامسون",
+      "country": "الجمهورية التركية",
+      "manager": "",
+      "phone": "",
+      "whatsapp": "",
+      "telegram": "",
+      "hours": "",
+      "mapUrl": "",
+      "visible": true
+    },
+    {
+      "id": "baghdad",
+      "type": "agent",
+      "label": "وكيل",
+      "city": "بغداد",
+      "country": "جمهورية العراق",
+      "manager": "",
+      "phone": "",
+      "whatsapp": "",
+      "telegram": "",
+      "hours": "",
+      "mapUrl": "",
+      "visible": true
+    },
+    {
+      "id": "maysan",
+      "type": "agent",
+      "label": "وكيل",
+      "city": "ميسان",
+      "country": "جمهورية العراق",
+      "manager": "",
+      "phone": "",
+      "whatsapp": "",
+      "telegram": "",
+      "hours": "",
+      "mapUrl": "",
+      "visible": true
+    }
+  ],
+  "prices": {
+    "published": true,
+    "currency": "دولار أمريكي",
+    "search": 150,
+    "translation": 500
+  },
+  "stats": {
+    "published": true,
+    "years": 10,
+    "research": 11000,
+    "documents": 4700
+  },
+  "motion": {
+    "intro": true,
+    "parallax": true,
+    "dust": true,
+    "tilt": true,
+    "cursorLight": true
+  },
+  "theme": {
+    "default": "dark",
+    "colors": {
+      "emerald": "#0B3D2E",
+      "emeraldDeep": "#041C16",
+      "emeraldLuminous": "#176B53",
+      "gold": "#D4AF37",
+      "bronze": "#B88A44",
+      "ivory": "#F8F3E6",
+      "midnight": "#020D09"
+    }
+  },
+  "language": {
+    "default": "ar",
+    "active": [
+      "ar"
+    ],
+    "planned": [
+      "tr",
+      "en"
+    ]
+  },
+  "sections": {
+    "trust": true,
+    "services": true,
+    "about": true,
+    "stats": true,
+    "tree": true,
+    "workflow": true,
+    "pricing": true,
+    "gallery": true,
+    "offices": true,
+    "faq": true,
+    "cta": true
+  },
+  "gallery": [
+    {
+      "id": "g1",
+      "type": "genealogy",
+      "title": "نموذج مشجرة نسب عشائرية",
+      "period": "1834–1917",
+      "description": "مكان مخصص لنموذج مشجرة حقيقية بعد حجب البيانات الخاصة.",
+      "image": "",
+      "illustrative": true
+    },
+    {
+      "id": "g2",
+      "type": "deed",
+      "title": "نموذج سند خاقاني",
+      "period": "1847–1919",
+      "description": "مكان مخصص لنموذج سند أملاك حقيقي بعد حجب البيانات الخاصة.",
+      "image": "",
+      "illustrative": true
+    },
+    {
+      "id": "g3",
+      "type": "identity",
+      "title": "نموذج هوية عثمانية",
+      "period": "1863–1922",
+      "description": "مكان مخصص لنموذج هوية حقيقية بعد حجب البيانات الخاصة.",
+      "image": "",
+      "illustrative": true
+    },
+    {
+      "id": "g4",
+      "type": "firman",
+      "title": "نموذج فرمان لشيخ عشيرة",
+      "period": "1800–1920",
+      "description": "مكان مخصص لنموذج فرمان حقيقي بعد حجب البيانات الخاصة.",
+      "image": "",
+      "illustrative": true
+    },
+    {
+      "id": "g5",
+      "type": "deed",
+      "title": "نموذج سجل أراضٍ",
+      "period": "1858–1919",
+      "description": "مكان مخصص لنموذج سجل أراضٍ حقيقي بعد حجب البيانات الخاصة.",
+      "image": "",
+      "illustrative": true
+    },
+    {
+      "id": "g6",
+      "type": "identity",
+      "title": "نموذج تذكرة عثمانية",
+      "period": "1880–1922",
+      "description": "مكان مخصص لنموذج حقيقي بعد حجب البيانات الخاصة.",
+      "image": "",
+      "illustrative": true
+    }
+  ],
+  "reviewLinks": true
+}

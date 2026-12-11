@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصور لوحة الإدارة المستقبلية | الأرشيف العثماني التركي</title>
+<meta name="claude:search" content="تصور غير مفعّل للوحة إدارة مستقبلية بأسلوب الزجاج الزمردي والذهبي: قائمة جانبية، بطاقات أرقام، جدول طلبات بحث ببيانات توضيحية، وأقسام إدارة المحتوى والأسعار والمكاتب والحركة.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.adm { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; padding: 20px; min-height: 100vh; }
+.adm-side { padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 20px; height: calc(100vh - 40px); }
+.adm-side .brandline { font-family: var(--font-head); font-weight: 700; padding: 0 10px 14px; border-bottom: 1px solid var(--glass-border); margin-bottom: 10px; }
+.adm-side .brandline small { display: block; font-weight: 400; color: var(--text-3); font-size: .78rem; }
+.adm-side button { text-align: start; background: none; border: 0; color: var(--text-2); font: inherit; padding: .7em 1em; border-radius: 12px; cursor: pointer; min-height: 44px; }
+.adm-side button[aria-current="true"] { background: rgba(212, 175, 55, .14); color: var(--text); box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .35); }
+.adm-banner { padding: 14px 18px; border-radius: 16px; border: 1px dashed rgba(212, 175, 55, .6); background: rgba(212, 175, 55, .08); margin-bottom: 18px; font-size: .95rem; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.kpi { padding: 18px; }
+.kpi span { color: var(--text-3); font-size: .85rem; }
+.kpi b { display: block; font-family: var(--font-head); font-size: 1.9rem; }
+.panel { padding: 20px; margin-bottom: 18px; overflow-x: auto; }
+.panel h2 { font-size: 1.1rem; }
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+th, td { padding: 12px 10px; text-align: start; border-bottom: 1px solid var(--glass-border); font-size: .93rem; }
+th { color: var(--accent-text); font-family: var(--font-head); font-weight: 600; }
+.st { padding: .15em .7em; border-radius: 999px; font-size: .8rem; font-family: var(--font-head); }
+.st.new { background: rgba(212, 175, 55, .16); color: var(--accent-text); }
+.st.run { background: rgba(23, 107, 83, .35); color: #9FE3C6; }
+.st.done { background: rgba(79, 194, 138, .18); color: var(--success); }
+.mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mod { padding: 18px; }
+.mod h3 { font-size: 1rem; margin-bottom: 6px; }
+.mod p { color: var(--text-2); font-size: .9rem; margin: 0; }
+.sample { font-size: .8rem; color: var(--text-3); }
+@media (max-width: 960px) { .adm { grid-template-columns: 1fr; } .adm-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; } .kpis, .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="adm">
+  <nav class="adm-side glass" aria-label="أقسام لوحة الإدارة">
+    <div class="brandline">الأرشيف العثماني التركي<small>لوحة الإدارة — تصور</small></div>
+    <button type="button" aria-current="true">نظرة عامة</button>
+    <button type="button">طلبات البحث</button>
+    <button type="button">محتوى الصفحات</button>
+    <button type="button">الأسعار والإحصائيات</button>
+    <button type="button">معرض الوثائق</button>
+    <button type="button">المكاتب والوكلاء</button>
+    <button type="button">بيانات التواصل</button>
+    <button type="button">استوديو الحركة والمظهر</button>
+    <button type="button">المستخدمون والصلاحيات</button>
+  </nav>
+  <main id="main">
+    <div class="adm-banner"><strong>تصور للمرحلة الثانية — غير مفعّل.</strong> هذه الصفحة نموذج شكلي فقط لما قد تبدو عليه لوحة الإدارة بعد ربط قاعدة بيانات وتسجيل دخول آمن (Next.js + Supabase). لا تحفظ أي بيانات، وجميع الأرقام والطلبات المعروضة توضيحية.</div>
+    <h1 style="font-size:1.6rem">نظرة عامة</h1>
+    <div class="kpis">
+      <div class="kpi glass"><span>طلبات جديدة</span><b class="gold-text">12</b></div>
+      <div class="kpi glass"><span>قيد البحث</span><b class="gold-text">27</b></div>
+      <div class="kpi glass"><span>بانتظار التقييم</span><b class="gold-text">8</b></div>
+      <div class="kpi glass"><span>مكتملة هذا الشهر</span><b class="gold-text">19</b></div>
+    </div>
+    <p class="sample">أرقام توضيحية للتصميم فقط.</p>
+    <section class="panel glass">
+      <h2>أحدث طلبات البحث</h2>
+      <table>
+        <thead><tr><th>رقم الطلب</th><th>نوع الخدمة</th><th>بلد الإقامة</th><th>المرحلة</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td class="ltr">OH-0142</td><td>مشجرات الأنساب</td><td>العراق</td><td>تسديد رسوم البحث</td><td><span class="st new">جديد</span></td></tr>
+          <tr><td class="ltr">OH-0141</td><td>السندات الخاقانية</td><td>الكويت</td><td>إجراء البحث</td><td><span class="st run">قيد البحث</span></td></tr>
+          <tr><td class="ltr">OH-0139</td><td>الهويات العثمانية</td><td>السعودية</td><td>تقييم قيمة الوثيقة</td><td><span class="st run">بانتظار التقييم</span></td></tr>
+          <tr><td class="ltr">OH-0136</td><td>الفرمانات العثمانية</td><td>الإمارات</td><td>الشحن الدولي</td><td><span class="st done">مكتمل</span></td></tr>
+        </tbody>
+      </table>
+      <p class="sample">بيانات توضيحية — لا تحتوي أسماء أو معلومات عملاء.</p>
+    </section>
+    <section class="mods">
+      <div class="mod glass"><h3>محتوى الصفحات</h3><p>تعديل نصوص الخدمات والسيرة الذاتية والأسئلة الشائعة دون كتابة كود.</p></div>
+      <div class="mod glass"><h3>الأسعار والإحصائيات</h3><p>تعديل الرسوم والأرقام، مع خيار النشر بعد الاعتماد.</p></div>
+      <div class="mod glass"><h3>معرض الوثائق</h3><p>رفع نماذج الوثائق بعد حجب البيانات، وتصنيفها حسب النوع والفترة.</p></div>
+      <div class="mod glass"><h3>المكاتب والوكلاء</h3><p>إضافة أرقام وأوقات عمل كل مكتب وإظهاره أو إخفاؤه.</p></div>
+      <div class="mod glass"><h3>استوديو الحركة</h3><p>التحكم في المقدمة والعمق والإضاءة وشدة الزجاج مع معاينة مباشرة.</p></div>
+      <div class="mod glass"><h3>الأمان والسجلات</h3><p>صلاحيات المستخدمين، وسجل نشاط الإدارة، والنسخ الاحتياطي.</p></div>
+    </section>
+  </main>
+</div>
+<script>
+{
+  document.querySelectorAll('.adm-side button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.adm-side button').forEach(x => x.setAttribute('aria-current', String(x === b)));
+  }));
+}
+</script>
+</body>
+</html>

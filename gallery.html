@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معرض الوثائق | الأرشيف العثماني التركي</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="معرض نماذج الوثائق العثمانية: مشجرات الأنساب، السندات الخاقانية، الهويات العثمانية، والفرمانات.">
+<meta name="theme-color" content="#041C16">
+<meta property="og:title" content="معرض الوثائق | الأرشيف العثماني التركي">
+<meta property="og:description" content="معرض نماذج الوثائق العثمانية: مشجرات الأنساب، السندات الخاقانية، الهويات العثمانية، والفرمانات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta name="view-transition" content="same-origin">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-kufi-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem('oha-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="js/site.js" defer></script>
+
+</head>
+<body data-page="gallery">
+
+<main id="main">
+<section class="page-hero"><div class="container">
+  <span class="eyebrow reveal">✦ المتحف الرقمي</span>
+  <h1 class="reveal">معرض الوثائق العثمانية</h1><div class="ornament reveal" style="margin-inline:auto"></div>
+  <p class="lead reveal">تُعرض نماذج الوثائق التاريخية لأغراض التعريف والتوضيح، بعد حجب البيانات الخاصة والمعلومات التي قد تكشف هوية أصحابها.</p>
+</div></section>
+<section class="section tight"><div class="container">
+  <div class="filters reveal" role="group" aria-label="تصفية حسب نوع الوثيقة">
+    <button type="button" data-filter="all" aria-pressed="true">جميع الوثائق</button>
+    <button type="button" data-filter="genealogy" aria-pressed="false">مشجرات الأنساب</button>
+    <button type="button" data-filter="deed" aria-pressed="false">السندات الخاقانية</button>
+    <button type="button" data-filter="identity" aria-pressed="false">الهويات العثمانية</button>
+    <button type="button" data-filter="firman" aria-pressed="false">الفرمانات</button>
+  </div>
+  <div class="doc-grid" data-gallery></div>
+  <p class="note mt">النماذج المعروضة حالياً صور توضيحية وليست وثائق تاريخية أصلية، وتُستبدل بنماذج حقيقية مصرح بعرضها بعد حجب البيانات الخاصة.</p>
+</div></section>
+<section class="section" data-section="cta"><div class="container">
+<div class="cta glass gold-border reveal sd"><h2 class="gold-text">تاريخ أجدادكم إرث يستحق البحث والتوثيق والحفاظ عليه</h2><p>ابدأوا بتقديم المعلومات المتوفرة لديكم، وسنراجعها ونرفعها إلى موظفي الأرشيف المختصين لإجراء البحث.</p>
+<div class="hero-actions"><a class="btn btn-gold magnetic" href="request.html">ابدأ رحلة البحث</a>
+<a class="btn btn-wa magnetic" data-wa href="#"><span data-icon="wa"></span>تواصل عبر واتساب</a></div></div></div></section>
+</main>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="عارض الوثائق"><button class="v-close" type="button" aria-label="إغلاق العارض">✕</button>
+<div class="viewer-stage"><div class="viewer-canvas"></div></div>
+<div class="viewer-side"><span class="viewer-type"></span><h2 class="viewer-title"></h2><span class="viewer-period ltr"></span>
+<p class="viewer-desc"></p><p class="note viewer-illus">صورة توضيحية وليست وثيقة تاريخية أصلية. تُستبدل بنماذج حقيقية بعد حجب البيانات الخاصة.</p>
+<p style="font-size:.85rem;opacity:.7">التكبير: عجلة الفأرة أو قرص الإصبعين أو النقر المزدوج. السحب لتحريك الوثيقة.</p>
+<div class="viewer-tools"><button type="button" class="v-in" aria-label="تكبير">＋</button><button type="button" class="v-out" aria-label="تصغير">－</button>
+<button type="button" class="v-reset">إعادة الضبط</button><button type="button" class="v-full">ملء الشاشة</button><span class="zoom-val">100%</span></div></div></div>
+</body>
+</html>
