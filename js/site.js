@@ -500,7 +500,7 @@
     var validate = function (step) {
       var ok = true, first = null, seen = {};
       step.querySelectorAll('input, select, textarea').forEach(function (inp) {
-        var field = inp.closest('.field'); if (!field) return;
+        var field = inp.closest('.field'); if (!field || inp.closest('[hidden]')) return;
         if (inp.type === 'radio') { if (seen[inp.name]) return; seen[inp.name] = 1; }
         var val = inp.value.trim(), valid = true;
         if (inp.required) {
@@ -527,15 +527,51 @@
       if (el.tagName === 'SELECT') return el.options[el.selectedIndex].text;
       return el.value.trim();
     };
-    var FIELDS = [
-      ['fullname', 'الاسم الكامل'], ['country', 'بلد الإقامة'], ['phone', 'رقم الهاتف'], ['contactPref', 'وسيلة التواصل المفضلة'],
-      ['telegram', 'تيليغرام'], ['email', 'البريد الإلكتروني'], ['service', 'نوع الخدمة'], ['ancestor', 'اسم الجد أو صاحب الوثيقة'],
-      ['region', 'المنطقة التاريخية'], ['period', 'الفترة الزمنية التقريبية'], ['details', 'معلومات إضافية']
-    ];
+    /* خانات خاصة بكل نوع وثيقة */
+    var SPEC = {
+      genealogy: { title: 'بيانات الجد', note: 'يرجى تزويدنا ببيانات جدّكم المولود بين عامي 1800م و1920م، لضمان دقة البحث في الأرشيف العثماني.', fields: [
+        ['x_name', '👤', 'الاسم الثلاثي أو الخماسي', 1, 'مثال: محمد بن علي بن حسن'], ['x_laqab', '🏷️', 'اللقب أو اسم العشيرة'], ['x_birth', '📅', 'تاريخ الميلاد (تقريبي أو دقيق)', 0, 'مثال: 1885 أو حوالي 1880'], ['x_place', '📍', 'مكان الولادة', 0, 'المدينة أو القرية أو اللواء'] ] },
+      deed: { title: 'بيانات مالك الأرض أو السند', note: 'يرجى تزويدنا بالبيانات الخاصة بمالك الأرض أو السند، لضمان تنفيذ عملية البحث بدقة.', fields: [
+        ['x_name', '👤', 'الاسم الثلاثي', 1], ['x_laqab', '🏷️', 'اللقب أو اسم العشيرة'], ['x_birth', '📅', 'تاريخ الميلاد', 0, 'مثال: 1885 أو حوالي 1880'], ['x_mother', '👩‍👦', 'اسم الأم'], ['x_place', '📍', 'مكان الولادة'] ] },
+      firman: { title: 'بيانات شيخ العشيرة', note: 'يرجى تزويدنا بالمعلومات الخاصة بشيخ العشيرة، لتسهيل عملية البحث في الأرشيف العثماني.', fields: [
+        ['x_name', '👤', 'الاسم الثلاثي الكامل', 1], ['x_laqab', '🏷️', 'اللقب أو اسم العشيرة'], ['x_from', '📅', 'بداية المشيخة (سنة)', 0, 'مثال: 1870', 'half'], ['x_to', '📅', 'نهاية المشيخة (سنة)', 0, 'مثال: 1895', 'half'], ['x_place', '📍', 'مكان السكن أو مكان الولادة'] ] },
+      identity: { title: 'بيانات صاحب الهوية العثمانية', note: 'يرجى تزويدنا بالمعلومات الخاصة بصاحب الهوية العثمانية، لتسهيل عملية البحث في الأرشيف العثماني.', fields: [
+        ['x_name', '👤', 'الاسم الثلاثي', 1], ['x_laqab', '🏷️', 'اللقب أو اسم العشيرة'], ['x_birth', '📅', 'تاريخ الميلاد', 0, 'مثال: 1885 أو حوالي 1880'], ['x_mother', '👩‍👦', 'اسم الأم'], ['x_place', '📍', 'مكان الولادة'] ] },
+      unsure: { title: 'معلومات عامة', note: 'اكتب ما تعرفه، وسيتواصل معك الدكتور عصام لتحديد نوع الوثيقة المناسبة.', fields: [
+        ['x_name', '👤', 'اسم الجد أو صاحب الوثيقة', 0], ['x_laqab', '🏷️', 'اللقب أو اسم العشيرة'], ['x_place', '📍', 'المنطقة التاريخية المرتبطة بالبحث', 0, 'مثل: الولاية أو القضاء أو المدينة'], ['x_period', '📅', 'الفترة الزمنية التقريبية', 0, 'مثال: بين 1880 و1910'] ] }
+    };
+    var panel = document.getElementById('svc-panel'), kept = {};
+    var curSvc = function () { var c = form.querySelector('input[name="service"]:checked'); return c ? c.value : ''; };
+    var drawPanel = function () {
+      if (!panel) return;
+      panel.querySelectorAll('input').forEach(function (i) { kept[i.name] = i.value; });
+      var sp = SPEC[curSvc()];
+      if (!sp) { panel.hidden = true; panel.innerHTML = ''; return; }
+      var html = '<div class="svc-head"><span class="svc-seal" aria-hidden="true">📜</span><div><h3>' + esc(sp.title) + '</h3><p>' + esc(sp.note) + '</p></div></div><div class="svc-grid">';
+      html += sp.fields.map(function (f) {
+        var id = f[0], v = kept[id] || '';
+        return '<div class="field' + (f[5] === 'half' ? ' half' : '') + '"><label for="' + id + '"><span class="fi" aria-hidden="true">' + f[1] + '</span>' + esc(f[2]) + (f[3] ? ' <span class="req">*</span>' : ' <span class="hint">(إن وُجد)</span>') + '</label>' +
+          '<input id="' + id + '" name="' + id + '"' + (f[3] ? ' required' : '') + (f[4] ? ' placeholder="' + esc(f[4]) + '"' : '') + ' value="' + esc(v) + '"' + (/_(from|to)$/.test(id) ? ' inputmode="numeric" dir="ltr"' : '') + '>' +
+          (f[3] ? '<span class="err">يرجى كتابة ' + esc(f[2]) + '.</span>' : '') + '</div>';
+      }).join('') + '</div>';
+      panel.innerHTML = html; panel.hidden = false;
+      if (!reduce) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+    };
+    form.querySelectorAll('input[name="service"]').forEach(function (r) { r.addEventListener('change', drawPanel); });
+    drawPanel();
+    var CONTACT = [['fullname', 'الاسم الكامل'], ['country', 'بلد الإقامة'], ['phone', 'رقم الهاتف'], ['contactPref', 'وسيلة التواصل المفضلة'], ['telegram', 'تيليغرام'], ['email', 'البريد الإلكتروني']];
+    var groups = function () {
+      var sp = SPEC[curSvc()] || { fields: [], title: '' };
+      var out = [{ t: 'الطلب', rows: [['📜', 'نوع الخدمة', get('service')]] }];
+      var sr = sp.fields.map(function (f) { return [f[1], f[2].replace(/ \(.*\)$/, ''), get(f[0])]; }).filter(function (r) { return r[2]; });
+      if (sr.length) out.push({ t: sp.title, rows: sr });
+      var d = get('details'); if (d) out[out.length - 1].rows.push(['📝', 'معلومات إضافية', d]);
+      out.push({ t: 'بيانات التواصل', rows: CONTACT.map(function (f) { return ['•', f[1], get(f[0])]; }).filter(function (r) { return r[2]; }) });
+      return out;
+    };
     var buildSummary = function () {
-      document.getElementById('summary').innerHTML = FIELDS.map(function (f) {
-        var v = get(f[0]);
-        return v ? '<div><dt>' + f[1] + '</dt><dd>' + esc(v) + '</dd></div>' : '';
+      document.getElementById('summary').innerHTML = groups().map(function (g) {
+        return '<div class="sum-group"><h4>' + esc(g.t) + '</h4>' + g.rows.map(function (r) { return '<div><dt>' + esc(r[1]) + '</dt><dd>' + esc(r[2]) + '</dd></div>'; }).join('') + '</div>';
       }).join('');
     };
 
@@ -551,8 +587,8 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate(steps[cur])) return;
-      var lines = ['مرحباً دكتور عصام، أرغب في تقديم طلب بحث جديد:', ''];
-      FIELDS.forEach(function (f) { var v = get(f[0]); if (v) lines.push('• ' + f[1] + ': ' + v); });
+      var lines = ['مرحباً دكتور عصام، أرغب في تقديم طلب بحث جديد:'];
+      groups().forEach(function (g) { lines.push('', '— ' + g.t + ' —'); g.rows.forEach(function (r) { lines.push(r[0] + ' ' + r[1] + ': ' + r[2]); }); });
       var link = waLink(lines.join('\n'));
       var a = document.getElementById('wa-send-link');
       a.href = link;

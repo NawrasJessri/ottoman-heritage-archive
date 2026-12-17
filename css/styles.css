@@ -1331,3 +1331,23 @@ select option { background: #0B3D2E; color: #F8F3E6; }
 :root[data-look="kahve"] .dock-toggle { background: radial-gradient(circle at 30% 25%, rgba(160, 82, 45, .9), rgba(28, 14, 9, .95) 70%); }
 .office-phone { margin: 10px 0 0; font-size: .9rem; color: var(--text-3); }
 .office-phone .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* خانات طلب البحث حسب نوع الوثيقة */
+.svc-panel { margin: 6px 0 18px; padding: 18px; border-radius: 20px; border: 1px solid var(--glass-border); background: linear-gradient(160deg, rgba(255, 255, 255, .06), transparent 50%), var(--surface); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.svc-panel.enter { animation: panelIn .55s var(--ease) both; }
+.svc-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--glass-border); }
+.svc-head h3 { margin: 0 0 2px; font-size: 1.12rem; color: var(--accent-text); }
+.svc-head p { margin: 0; color: var(--text-2); font-size: .93rem; line-height: 1.8; }
+.svc-seal { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .25), transparent 60%), rgba(217, 168, 108, .18); border: 1px solid var(--glass-border); }
+.svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+.svc-grid .field:first-child { grid-column: 1 / -1; }
+.svc-grid .fi { margin-inline-end: 6px; }
+@media (max-width: 620px) { .svc-grid { grid-template-columns: 1fr; } }
+.sum-group { margin-bottom: 14px; }
+.sum-group h4 { margin: 0 0 6px; font-size: .95rem; color: var(--accent-text); }
+.summary .sum-group { display: block; padding: 8px 0 4px; border-bottom: 1px solid rgba(212, 175, 55, .22); }
+.summary .sum-group:last-child { border-bottom: 0; }
+.summary .sum-group h4 { margin: 4px 0 2px; }
+.summary .sum-group > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(212, 175, 55, .12); }
+.summary .sum-group > div:last-child { border-bottom: 0; }
+@media (max-width: 520px) { .summary .sum-group > div { grid-template-columns: 1fr; gap: 0; } }
