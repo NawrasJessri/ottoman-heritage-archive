@@ -908,6 +908,7 @@
     if (nx) nx.addEventListener('click', function () { go(-1); });
     rail.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
     var t = 0; rail.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+    wrap._rebuild = function () { build(); };
     setTimeout(build, 0);
   });
 
@@ -1028,6 +1029,23 @@
     h.querySelector('button').addEventListener('click', gone); btn.addEventListener('click', gone, { once: true });
     setTimeout(gone, 6500);
   }, 7500);
+  /* زر «شاهد نماذج هذه الخدمة»: يعرض وثائق الخدمة في معرض الرئيسية */
+  var homeGal = document.querySelector('#gallery [data-gallery]'), galBar = document.querySelector('.gal-filter');
+  if (homeGal && galBar) document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-show-type]'); if (!b) return;
+    e.preventDefault();
+    var t = b.getAttribute('data-show-type');
+    if (t) { homeGal.setAttribute('data-type', t); homeGal.removeAttribute('data-featured'); }
+    else { homeGal.removeAttribute('data-type'); homeGal.setAttribute('data-featured', ''); }
+    renderGal(homeGal);
+    homeGal.querySelectorAll('.doc-card').forEach(function (c) { c.classList.add('unfolded'); });
+    homeGal.scrollLeft = 0;
+    var w = homeGal.closest('[data-rail]'); if (w && w._rebuild) w._rebuild();
+    galBar.hidden = !t; if (t) galBar.querySelector('b').textContent = TYPES[t] || '';
+    var sec = document.getElementById('gallery');
+    if (t && sec) sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (!reduce) { homeGal.classList.remove('swap'); void homeGal.offsetWidth; homeGal.classList.add('swap'); }
+  });
   } /* نهاية boot */
 
 })();

@@ -1351,3 +1351,13 @@ select option { background: #0B3D2E; color: #F8F3E6; }
 .summary .sum-group > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(212, 175, 55, .12); }
 .summary .sum-group > div:last-child { border-bottom: 0; }
 @media (max-width: 520px) { .summary .sum-group > div { grid-template-columns: 1fr; gap: 0; } }
+
+/* معرض الرئيسية مصفّى حسب الخدمة */
+.gal-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: -10px auto 18px; padding: 8px 10px 8px 16px; width: fit-content; max-width: 100%; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--surface); }
+.gal-filter[hidden] { display: none; }
+.gal-filter b { color: var(--accent-text); }
+.rail.swap > * { animation: panelIn .5s var(--ease) both; }
+.rail.swap > *:nth-child(2) { animation-delay: 60ms; } .rail.swap > *:nth-child(3) { animation-delay: 120ms; } .rail.swap > *:nth-child(4) { animation-delay: 180ms; }
+@media (max-width: 620px) { .gal-filter { border-radius: 18px; text-align: center; } }
+.service-card .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
+.service-card .card-actions .btn { flex: 1 1 auto; justify-content: center; }
