@@ -28,14 +28,23 @@
   <p class="lead reveal">نماذج من وثائق تم البحث عنها واستخراجها من الأرشيف العثماني لصالح عملائنا، تُعرض لأغراض التعريف بطبيعة الخدمة بعد حجب الأسماء والبيانات الخاصة.</p>
 </div></section>
 <section class="section tight"><div class="container">
-  <div class="filters reveal" role="group" aria-label="تصفية حسب نوع الوثيقة">
-    <button type="button" data-filter="all" aria-pressed="true">جميع الوثائق</button>
-    <button type="button" data-filter="genealogy" aria-pressed="false">مشجرات الأنساب</button>
-    <button type="button" data-filter="deed" aria-pressed="false">السندات الخاقانية</button>
-    <button type="button" data-filter="identity" aria-pressed="false">الهويات العثمانية</button>
-    <button type="button" data-filter="firman" aria-pressed="false">الفرمانات</button>
+  <nav class="shelf-chips reveal" aria-label="أنواع الوثائق"><a href="#deed">السندات الخاقانية <span class="cnt" data-count="deed"></span></a><a href="#genealogy">مشجرات الأنساب <span class="cnt" data-count="genealogy"></span></a><a href="#identity">الهويات العثمانية <span class="cnt" data-count="identity"></span></a><a href="#firman">الفرمانات والمراسلات <span class="cnt" data-count="firman"></span></a></nav>
+  <div class="shelf reveal" id="deed">
+    <div class="shelf-head"><div><h2>السندات الخاقانية</h2><p>سندات ملكية العقارات والأراضي الصادرة عن الدفترخانة</p></div><span class="shelf-count"><b data-count="deed"></b> وثيقة</span></div>
+    <div class="rail-wrap" data-rail><div class="rail shelf-rail" data-gallery data-type="deed" tabindex="0" aria-label="السندات الخاقانية"></div><div class="rail-nav"><button class="r-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="rail-dots"></span><button class="r-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div></div>
   </div>
-  <div class="doc-grid" data-gallery></div>
+  <div class="shelf reveal" id="genealogy">
+    <div class="shelf-head"><div><h2>مشجرات الأنساب</h2><p>مشجرات مصدّقة بتواقيع وأختام الشيوخ والسادة</p></div><span class="shelf-count"><b data-count="genealogy"></b> وثيقة</span></div>
+    <div class="rail-wrap" data-rail><div class="rail shelf-rail" data-gallery data-type="genealogy" tabindex="0" aria-label="مشجرات الأنساب"></div><div class="rail-nav"><button class="r-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="rail-dots"></span><button class="r-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div></div>
+  </div>
+  <div class="shelf reveal" id="identity">
+    <div class="shelf-head"><div><h2>الهويات العثمانية</h2><p>تذاكر النفوس العثمانية وبيانات القيد</p></div><span class="shelf-count"><b data-count="identity"></b> وثيقة</span></div>
+    <div class="rail-wrap" data-rail><div class="rail shelf-rail" data-gallery data-type="identity" tabindex="0" aria-label="الهويات العثمانية"></div><div class="rail-nav"><button class="r-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="rail-dots"></span><button class="r-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div></div>
+  </div>
+  <div class="shelf reveal" id="firman">
+    <div class="shelf-head"><div><h2>الفرمانات والمراسلات</h2><p>أوامر سلطانية وولائية ووثائق مشيخة وصلح</p></div><span class="shelf-count"><b data-count="firman"></b> وثيقة</span></div>
+    <div class="rail-wrap" data-rail><div class="rail shelf-rail" data-gallery data-type="firman" tabindex="0" aria-label="الفرمانات والمراسلات"></div><div class="rail-nav"><button class="r-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="rail-dots"></span><button class="r-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div></div>
+  </div>
   <p class="note mt">الصور المعروضة نسخ مصوّرة من الوثائق، وتختلف تفاصيل كل وثيقة بحسب نوعها وتاريخ صدورها ومنطقتها.</p>
 </div></section>
 <section class="section" data-section="cta"><div class="container">
