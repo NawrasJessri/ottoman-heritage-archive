@@ -36,7 +36,8 @@
       "hours": "",
       "mapUrl": "",
       "visible": true,
-      "area": "منطقة أفجلار"
+      "area": "منطقة أفجلار",
+      "greeting": "السيدة أماني"
     },
     {
       "id": "baghdad",
@@ -50,7 +51,8 @@
       "telegram": "",
       "hours": "",
       "mapUrl": "",
-      "visible": true
+      "visible": true,
+      "greeting": "أبو محمد"
     },
     {
       "id": "maysan",
@@ -64,7 +66,8 @@
       "telegram": "",
       "hours": "",
       "mapUrl": "",
-      "visible": true
+      "visible": true,
+      "greeting": "أستاذ أحمد"
     }
   ],
   "prices": {

@@ -75,6 +75,14 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* تمرير أفقي فقط داخل الشريط، بدون تحريك الصفحة للأسفل */
+  function hCenter(el) {
+    var p = el && el.parentElement;
+    while (p && p !== document.body && !(p.scrollWidth > p.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(p).overflowX))) p = p.parentElement;
+    if (!p || p === document.body) return;
+    var pr = p.getBoundingClientRect(), er = el.getBoundingClientRect();
+    p.scrollLeft += (er.left + er.width / 2) - (pr.left + pr.width / 2);
+  }
   function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
 
   /* ---------- روابط التواصل ---------- */
@@ -203,7 +211,7 @@
     '<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>' +
     '<header class="site-header"><div class="container"><div class="bar glass">' + brand +
     '<nav class="nav" aria-label="القائمة الرئيسية">' + navLinks() + '</nav>' +
-    '<a class="btn btn-gold btn-sm header-cta" href="request.html">طلب بحث جديد</a>' +
+    '<a class="btn btn-glass btn-sm header-cta" href="request.html">طلب بحث</a>' +
     '<button class="icon-btn theme-btn" type="button" aria-label="التبديل بين الوضع الليلي والنهاري">' + UI.sun + UI.moon + '</button>' +
     '<button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="فتح القائمة">' + UI.menu + '</button>' +
     '</div></div>' +
@@ -291,8 +299,15 @@
   /* ---------- الوضع الليلي والنهاري ---------- */
   document.querySelectorAll('.theme-btn, .theme-btn2').forEach(function (themeBtn) { themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    store.set('oha-theme', next);
+    var apply = function () { root.setAttribute('data-theme', next); store.set('oha-theme', next); };
+    if (!document.startViewTransition || reduce) { apply(); return; }
+    var r = themeBtn.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--tx', x + 'px'); root.style.setProperty('--ty', y + 'px'); root.style.setProperty('--tr', rad + 'px');
+    root.classList.add('theme-vt');
+    var vt = document.startViewTransition(apply);
+    vt.finished.then(function () { root.classList.remove('theme-vt'); }, function () { root.classList.remove('theme-vt'); });
   }); });
 
   /* ---------- قائمة الهاتف ---------- */
@@ -393,27 +408,37 @@
     update();
   }
 
-  /* ---------- الافتتاحية (مرة واحدة في الجلسة) ---------- */
+  /* ---------- الافتتاحية: ختم يُطبع (مرة واحدة في الجلسة) ---------- */
+  var startDeal = function () { var f = document.querySelector('[data-fan]'); if (f) f.classList.add('dealt'); };
   if (!reduce && M.intro !== false && !sess.get('oha-intro')) {
     sess.set('oha-intro', '1');
-    var small = window.innerWidth < 700;
+    var ringTxt = esc(S.siteName) + ' ✦ ' + esc(S.founder) + ' ✦ ';
     var intro = document.createElement('div');
-    intro.className = 'intro';
+    intro.className = 'seal-intro';
     intro.setAttribute('role', 'dialog');
     intro.setAttribute('aria-label', 'مقدمة الموقع');
-    intro.innerHTML = '<span class="beam" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>' + logo('logo-cine') +
-      '<div class="intro-title"><strong>' + esc(S.siteName) + '</strong><span>خدمات البحث في الوثائق التاريخية</span>' +
-      '<span class="who">' + esc(S.founder) + '<small>' + esc(S.founderEn) + '</small></span></div>' +
+    intro.innerHTML = '<div class="seal-wrap" aria-hidden="true"><span class="seal-ripple"></span>' +
+      '<svg class="seal-svg" viewBox="0 0 200 200"><defs><path id="sealTop" d="M28,100 A72,72 0 0,1 172,100"/><path id="sealBot" d="M19,100 A81,81 0 0,0 181,100"/>' +
+      '<radialGradient id="sealG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#F6E3A1"/><stop offset=".45" stop-color="#D4AF37"/><stop offset="1" stop-color="#8A6420"/></radialGradient></defs>' +
+      '<circle cx="100" cy="100" r="96" fill="url(#sealG)"/><circle class="seal-draw" cx="100" cy="100" r="90" fill="none" stroke="#5A3D12" stroke-width="2" pathLength="1"/>' +
+      '<circle class="seal-draw d2" cx="100" cy="100" r="60" fill="none" stroke="#5A3D12" stroke-width="1.5" pathLength="1"/>' +
+      '<text class="seal-text" font-size="15" fill="#3E2808" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">' + esc(S.siteName) + '</textPath></text>' +
+      '<text class="seal-text t2" font-size="13" fill="#3E2808" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">' + esc(S.founder) + '</textPath></text>' +
+      '<text class="seal-text t2" x="27" y="105" font-size="11" fill="#5A3D12" text-anchor="middle">✦</text><text class="seal-text t2" x="173" y="105" font-size="11" fill="#5A3D12" text-anchor="middle">✦</text></svg>' +
+      '<img class="seal-logo" src="assets/logo.svg" alt=""></div>' +
+      '<div class="seal-title"><strong>' + esc(S.siteName) + '</strong><span>' + esc(S.founder) + '</span><small class="ltr">' + esc(S.founderEn) + '</small></div>' +
       '<button class="intro-skip" type="button">تخطَّ المقدمة</button>';
     document.body.appendChild(intro);
     var closed = false;
     var close = function () {
       if (closed) return; closed = true;
-      intro.classList.add('done');
-      setTimeout(function () { intro.remove(); }, 800);
+      intro.classList.add('done'); startDeal();
+      setTimeout(function () { intro.remove(); }, 900);
     };
     intro.querySelector('.intro-skip').addEventListener('click', close);
-    setTimeout(close, small ? 6000 : 6600);
+    setTimeout(close, 4300);
+  } else {
+    requestAnimationFrame(function () { setTimeout(startDeal, reduce ? 0 : 150); });
   }
 
   /* ---------- ذرات الغبار الذهبية ---------- */
@@ -547,6 +572,8 @@
   });
 
   /* ---------- المكاتب والوكلاء ---------- */
+  var SERVICE_NAMES = { deeds: 'خدمة البحث عن السندات الخاقانية', genealogy: 'خدمة البحث عن مشجرات الأنساب العثمانية', identities: 'خدمة البحث عن الهويات العثمانية', firmans: 'خدمة البحث عن الفرمانات العثمانية' };
+  var pageService = SERVICE_NAMES[(location.pathname.split('/').pop() || '').replace('.html', '')] || 'خدمات البحث في الوثائق العثمانية';
   document.querySelectorAll('[data-offices]').forEach(function (box) {
     box.innerHTML = S.offices.filter(function (o) { return o.visible !== false; }).map(function (o) {
       var rows = '';
@@ -554,12 +581,15 @@
       if (o.area) rows += '<p>' + esc(o.area) + '</p>';
       if (o.hours) rows += '<p>' + esc(o.hours) + '</p>';
       var links = '';
-      if (o.whatsapp) links += '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + digits(o.whatsapp) + '">' + UI.wa + 'واتساب</a>';
-      if (o.phone) links += '<a class="btn btn-glass btn-sm" href="tel:+' + digits(o.phone) + '"><span class="ltr">' + esc(o.phone) + '</span></a>';
+      if (o.whatsapp) {
+        var msg = 'مرحباً' + (o.greeting ? ' ' + o.greeting : '') + '، تواصلت معكم عن طريق موقع الأرشيف العثماني التركي، وأرغب في الاستفسار عن ' + pageService + '.\n(الموقع - ' + (o.city || '') + ')';
+        links += '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + digits(o.whatsapp) + '?text=' + encodeURIComponent(msg) + '">' + UI.wa + 'راسل عبر واتساب</a>';
+      }
       if (o.telegram) links += '<a class="btn btn-glass btn-sm" target="_blank" rel="noopener" href="https://t.me/' + esc(String(o.telegram).replace(/^@/, '')) + '">تيليغرام</a>';
       if (/^https:\/\//.test(o.mapUrl || '')) links += '<a class="btn btn-glass btn-sm" target="_blank" rel="noopener" href="' + esc(o.mapUrl) + '">الموقع على الخريطة</a>';
+      var phoneTxt = o.phone ? '<p class="office-phone">الهاتف: <span class="ltr">' + esc(o.phone) + '</span></p>' : '';
       return '<div class="office glass reveal in"><div class="pin">' + UI.pin + '</div><span class="country">' + esc(o.country) + '</span><h3>' + esc(o.label) + ' في ' + esc(o.city) + '</h3>' + rows +
-        (links ? '<div class="office-links">' + links + '</div>' : '<p>للتواصل مع ' + (o.type === 'agent' ? 'الوكيل' : 'المكتب') + ' عبر الأرقام الرئيسية</p>') + '</div>';
+        (links ? '<div class="office-links">' + links + '</div>' : '<p>للتواصل مع ' + (o.type === 'agent' ? 'الوكيل' : 'المكتب') + ' عبر الأرقام الرئيسية</p>') + phoneTxt + '</div>';
     }).join('');
   });
 
@@ -780,7 +810,7 @@
         if (k === i && !reduce) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); var ic = p.querySelector('.s-icon'); if (ic) { ic.classList.remove('play'); void ic.offsetWidth; ic.classList.add('play'); } }
       });
       place(tabs[i]);
-      if (window.innerWidth <= 900) tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      if (window.innerWidth <= 900) hCenter(tabs[i]);
       if (focus) tabs[i].focus();
     };
     tabs.forEach(function (t, i) {
@@ -806,7 +836,7 @@
       panels.forEach(function (p, k) { p.hidden = k !== i; if (k === i && !reduce) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
       st.style.setProperty('--sp', (i / (dots.length - 1)).toFixed(3));
       prev.disabled = i === 0; next.disabled = i === dots.length - 1;
-      dots[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      hCenter(dots[i]);
       if (focus) dots[i].focus();
     };
     dots.forEach(function (d, i) {
@@ -871,7 +901,7 @@
     var sel = function (i, scroll, focus) {
       btns.forEach(function (b, k) { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
       cards.forEach(function (c, k) { c.hidden = k !== i; });
-      btns[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = btns[i].offsetLeft - (nav.clientWidth - btns[i].offsetWidth) / 2;
       if (scroll) { var y = nav.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y) window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
       if (focus) btns[i].focus();
     };
@@ -885,5 +915,83 @@
     box.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) sel(Number(g.getAttribute('data-go')), true); });
     sel(0);
   });
+  /* خزائن الوثائق: ميلان خفيف مع الماوس */
+  var fan = document.querySelector('[data-fan]');
+  if (fan && fine && !reduce) {
+    var hero = fan.closest('.hero') || document.body, raf = 0;
+    hero.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0; var r = fan.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        fan.style.setProperty('--ry', (dx * 14).toFixed(2) + 'deg'); fan.style.setProperty('--rx', (-dy * 10).toFixed(2) + 'deg');
+      });
+    });
+    hero.addEventListener('pointerleave', function () { fan.style.setProperty('--ry', '0deg'); fan.style.setProperty('--rx', '0deg'); });
+  }
+  /* هيدر مضغوط عند التمرير */
+  var hdr = document.querySelector('.site-header');
+  if (hdr) { var onS = function () { hdr.classList.toggle('compact', window.scrollY > 40); }; window.addEventListener('scroll', onS, { passive: true }); onS(); }
+
+  /* عدّاد الأرقام عند ظهورها */
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var el = e.target, to = Number(el.getAttribute('data-target') || String(el.textContent).replace(/[^\d]/g, '')) || 0;
+        if (reduce || !to) return;
+        var t0 = performance.now(), dur = 1600;
+        var step = function (t) { var p = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); };
+        el.textContent = '0'; requestAnimationFrame(step);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('[data-stat]').forEach(function (el) { cio.observe(el); });
+  }
+  /* خط المراحل يتوهج مع التمرير */
+  var stp = document.querySelector('[data-stepper]');
+  if (stp && !reduce) {
+    var track = stp.querySelector('.st-track'), sdots = stp.querySelectorAll('.st-dot');
+    if (track) {
+      var glow = document.createElement('span'); glow.className = 'st-glow'; glow.setAttribute('aria-hidden', 'true'); track.appendChild(glow);
+      var tick = 0;
+      var upd = function () {
+        tick = 0; var r = stp.getBoundingClientRect(), vh = window.innerHeight;
+        var p = Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height + vh * .35)));
+        stp.style.setProperty('--scp', p.toFixed(3));
+        sdots.forEach(function (d, i) { d.classList.toggle('lit', p >= i / (sdots.length - 1) - .001); });
+      };
+      window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true }); upd();
+    }
+  }
+  /* الوثائق تنفرد عند ظهورها */
+  if ('IntersectionObserver' in window && !reduce) {
+    var uio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('unfolded'); uio.unobserve(e.target); } }); }, { threshold: .35 });
+    document.querySelectorAll('.doc-card').forEach(function (c) { c.classList.add('fold'); uio.observe(c); });
+  }
+  /* تنبيه خفيف لزر واتساب مرة واحدة */
+  if (!reduce && !sess.get('oha-nudge')) setTimeout(function () {
+    var w = document.querySelector('.dock-item.wa, .dock-toggle'); if (!w) return;
+    sess.set('oha-nudge', '1'); w.classList.add('nudge'); setTimeout(function () { w.classList.remove('nudge'); }, 2200);
+  }, 10000);
+  /* تلميح للزائر الجديد بوجود وضعين */
+  if (!store.get('oha-theme') && !store.get('oha-hint')) setTimeout(function () {
+    var btn = Array.prototype.slice.call(document.querySelectorAll('.site-header .theme-btn, .site-header .menu-btn, .site-header .nav-toggle, .site-header [aria-controls]')).filter(function (b) { return b.offsetParent; })[0];
+    if (!btn) return;
+    store.set('oha-hint', '1');
+    var isTheme = btn.classList.contains('theme-btn');
+    var h = document.createElement('div'); h.className = 'mode-hint'; h.setAttribute('role', 'status');
+    h.innerHTML = '<span>' + (isTheme ? '☀ ☾ يمكنك التبديل بين الوضع الداكن والفاتح من هنا' : '☀ ☾ الوضع الفاتح والداكن موجود في القائمة') + '</span><button type="button" aria-label="إغلاق">✕</button>';
+    document.body.appendChild(h);
+    var r = btn.getBoundingClientRect();
+    var left = Math.max(10, Math.min(r.left + r.width / 2 - h.offsetWidth + 26, innerWidth - h.offsetWidth - 10));
+    h.style.left = left + 'px'; h.style.top = (r.bottom + 12) + 'px';
+    h.style.setProperty('--ax', Math.max(12, left + h.offsetWidth - (r.left + r.width / 2) - 6) + 'px');
+    requestAnimationFrame(function () { h.classList.add('show'); });
+    if (isTheme && !reduce) btn.classList.add('glow');
+    var gone = function () { h.classList.remove('show'); btn.classList.remove('glow'); setTimeout(function () { h.remove(); }, 500); };
+    h.querySelector('button').addEventListener('click', gone); btn.addEventListener('click', gone, { once: true });
+    setTimeout(gone, 6500);
+  }, 7500);
   } /* نهاية boot */
+
 })();
