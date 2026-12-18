@@ -486,7 +486,7 @@
 
     var params = new URLSearchParams(window.location.search);
     var pre = params.get('service') || (window.location.hash || '').replace('#', '');
-    if (pre) { var r0 = form.querySelector('input[name="service"][value="' + pre + '"]'); if (r0) r0.checked = true; }
+    if (pre) { form.querySelectorAll('input[name="service"]').forEach(function (r) { if (r.value === pre) r.checked = true; }); }
 
     var show = function (i) {
       steps.forEach(function (s, k) { s.classList.toggle('active', k === i); });
