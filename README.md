@@ -1,6 +1,6 @@
 # الأرشيف العثماني التركي — الموقع الإلكتروني (المرحلة الأولى)
 
-موقع ثابت فاخر بهوية **EMERALD HERITAGE — Premium Liquid Glass**، جاهز للنشر على Netlify، ويُدار من ملف إعدادات واحد دون قاعدة بيانات.
+موقع ثابت فاخر بهوية **EMERALD HERITAGE — Premium Liquid Glass**، منشور على GitHub Pages، ويُدار من ملف إعدادات واحد دون قاعدة بيانات.
 
 ## محتويات المشروع
 
@@ -39,7 +39,7 @@
 - `offices[].phone / whatsapp / mapUrl`: تبقى فارغة حتى تتوفر بيانات حقيقية مؤكدة.
 - `reviewLinks`: **اجعله `false` قبل الإطلاق** لإخفاء روابط المحرر وتصور الإدارة من التذييل.
 
-## النشر على Netlify
+## النشر على GitHub Pages
 
 1. أنشئ مستودعاً جديداً على GitHub وارفع جميع الملفات.
 2. من Netlify: **Add new site ← Import an existing project ← GitHub** واختر المستودع.
